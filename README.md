@@ -1,34 +1,23 @@
-VIRAL UNLIMITED
+# VIRAL UNLIMITED
 
-A modern, responsive digital marketplace designed to bring digital products and services together in one convenient platform.
+A responsive, purple-themed digital marketplace frontend with Supabase email/password authentication.
 
-Features
+## Current features
+- Responsive homepage and navigation
+- Product catalogue with sample listings and image thumbnails
+- Category filters and product search
+- Product detail preview dialogs
+- Supabase email/password registration, login and logout
+- Privacy page
 
-- Responsive, mobile-friendly design
-- Product catalogue with category filters
-- Product search and product details
-- Supabase email and password authentication
-- Login and registration
-- Purple brand identity
-- How-it-works and support sections
+## Technology
+- HTML, CSS and JavaScript
+- Supabase Auth
 
-Technology
+## Project status
+This is an early-stage marketplace frontend. Product listings and prices are sample content. Wallet funding, payment processing, order placement, fulfilment, supplier integrations and customer/admin dashboards are not yet implemented.
 
-- HTML
-- CSS
-- JavaScript
-- Supabase
+Do not accept live customer payments through this preview. Complete and test the secure backend, payment verification, database policies and fulfilment workflows first.
 
-Project Status
-
-The project is under active development.
-
-Authentication is connected to Supabase. Additional features, including customer dashboards, payment processing, wallet management, inventory management, order fulfilment and supplier integrations, are planned for future development.
-
-Important
-
-This project is not yet a fully operational marketplace. Do not use it to process live customer payments until the backend, payment verification, security policies and order fulfilment systems have been completed and tested.
-
-Developer
-
-VIRAL UNLIMITED
+## Deployment
+The site can be published using GitHub Pages. Configure the Supabase Auth Site URL and allowed redirect URLs to match the deployed website address.

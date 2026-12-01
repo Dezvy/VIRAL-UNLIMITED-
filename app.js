@@ -1,42 +1,245 @@
-const products = [
-  {id:1,name:"Custom-domain email hosting",category:"Email",price:3500,tag:"BUSINESS EMAIL",glyph:"✉",stock:"Available",desc:"Professional email service using a domain you own, with clear mailbox and storage specifications.",details:["Custom-domain mailbox setup","Mailbox and storage limits stated before purchase","Provider-supported account recovery","Setup instructions included"],delivery:"Provisioning details are shown after successful fulfilment."},
-  {id:2,name:"Microsoft 365 subscription",category:"Email",price:6200,tag:"SUBSCRIPTION",glyph:"▦",stock:"Available",desc:"A Microsoft 365 subscription option with plan, duration and supported features shown at checkout.",details:["Plan and subscription duration disclosed","Official provider activation flow","Compatibility information included","Renewal terms displayed before purchase"],delivery:"Subscription activation instructions after confirmed fulfilment."},
-  {id:3,name:"Discord server setup",category:"Discord",price:4500,tag:"SERVER SERVICE",glyph:"◉",stock:"Available",desc:"A guided Discord server setup service for communities, including channel and role structure.",details:["Channel and category planning","Role and permission configuration","Basic moderation setup","Handover checklist"],delivery:"Server setup is completed for a server you own or administer."},
-  {id:4,name:"VPN subscription – 30 days",category:"VPN",price:2800,tag:"30 DAYS",glyph:"⬡",stock:"Available",desc:"A time-limited VPN subscription. Provider, device support and renewal conditions are disclosed.",details:["30-day subscription period","Supported devices listed before purchase","Provider and connection limits disclosed","No promise of anonymity or unrestricted access"],delivery:"Subscription activation details after fulfilment."},
-  {id:5,name:"Residential proxy plan",category:"VPN",price:5500,tag:"PROXY PLAN",glyph:"⌘",stock:"Available",desc:"A residential proxy plan with country coverage, traffic allowance and acceptable-use terms disclosed.",details:["Coverage and locations listed","Traffic and session limits stated","Provider acceptable-use policy applies","Connection guide included"],delivery:"Connection details released after successful provisioning."},
-  {id:6,name:"SMS verification API credit",category:"SMS",price:1200,tag:"SUPPLIER SERVICE",glyph:"▤",stock:"Supplier API",desc:"Prepaid access to supported SMS services through an approved supplier. Availability varies by country and service.",details:["Supported countries shown live","Supplier availability checked at request","Use only for services you are authorized to access","Failed requests follow the stated refund policy"],delivery:"Request status and eligible verification result shown in your order."},
-  {id:7,name:"Social media profile audit",category:"Social",price:2500,tag:"REPORT",glyph:"◎",stock:"Available",desc:"A review of a social profile you own or manage, with practical recommendations for profile clarity and content.",details:["Profile presentation review","Bio and content recommendations","Public-facing account review only","No artificial engagement or guaranteed growth"],delivery:"Audit report delivered to your account."},
-  {id:8,name:"Community growth consultation",category:"Social",price:7000,tag:"CONSULTATION",glyph:"↗",stock:"Available",desc:"A practical consultation for planning legitimate community growth and audience engagement.",details:["Goal and audience review","Content and community recommendations","Platform policy-aware guidance","Action plan summary"],delivery:"Consultation scheduling details delivered after payment."}
-];
-let activeCategory="All";
-let balance=0;
-const $=s=>document.querySelector(s);
-const money=n=>"₦"+Number(n).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
-function renderProducts(){
- const q=$("#searchInput").value.trim().toLowerCase();
- const shown=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name} ${p.desc} ${p.category}`).toLowerCase().includes(q));
- $("#productCount").textContent=shown.length;
- $("#productGrid").innerHTML=shown.length?shown.map(p=>`<article class="product-card">
-  <div class="product-visual"><span class="product-tag">${p.tag}</span><div class="product-glyph">${p.glyph}</div></div>
-  <div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><p>${p.desc}</p>
-  <div class="product-meta"><div class="product-price">${money(p.price)}<small>Illustrative price</small></div><span class="stock">${p.stock}</span></div>
-  <div class="product-actions"><button class="btn btn-soft btn-small" data-details="${p.id}">View details</button><button class="btn btn-primary btn-small" data-buy="${p.id}">Order</button></div></div></article>`).join(""):'<div class="empty-state">No products match your search. Try another keyword or category.</div>';
-}
-function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2800)}
-function openModal(html){$("#modalContent").innerHTML=html;$("#modalBackdrop").hidden=false;document.body.style.overflow="hidden"}
-function closeModal(){$("#modalBackdrop").hidden=true;document.body.style.overflow=""}
-function productModal(id){const p=products.find(x=>x.id===Number(id));if(!p)return;openModal(`<div class="modal-product-icon">${p.glyph}</div><div class="eyebrow">${p.category} · ${p.tag}</div><h2 id="modalTitle">${p.name}</h2><p>${p.desc}</p><div class="modal-price">${money(p.price)} <span style="font-size:10px;color:#9994a6;font-weight:500">illustrative price</span></div><ul class="detail-list">${p.details.map(x=>`<li>${x}</li>`).join("")}</ul><p><b>Delivery:</b> ${p.delivery}</p><p style="background:#faf8ff;padding:10px;border-radius:7px">This is a frontend preview. Checkout and live inventory are not connected yet.</p><button class="btn btn-primary" id="modalOrder">Continue to account</button>`);$("#modalOrder").addEventListener("click",()=>{closeModal();authModal("register")})}
-function authModal(mode){const isLogin=mode==="login";openModal(`<div class="eyebrow">VIRAL UNLIMITED ACCOUNT</div><h2 id="modalTitle">${isLogin?"Welcome back":"Create your account"}</h2><p>${isLogin?"Sign in to access your customer dashboard.":"Register to explore products and manage your orders."}</p><form id="authForm"><label class="form-field"><span>Email address</span><input type="email" placeholder="you@example.com" required></label><label class="form-field"><span>Password</span><input type="password" placeholder="At least 8 characters" minlength="8" required></label><button class="btn btn-primary" type="submit">${isLogin?"Log in":"Create account"}</button></form><p style="text-align:center">This is a visual frontend preview; account creation will be enabled after backend integration.</p>`);$("#authForm").addEventListener("submit",e=>{e.preventDefault();toast("Demo only — secure account services are not connected yet.");closeModal()})}
-function walletModal(){openModal(`<div class="eyebrow">YOUR WALLET</div><h2 id="modalTitle">Wallet overview</h2><p>Wallet balance shown here is a local preview only.</p><div class="modal-price">${money(balance)}</div><ul class="detail-list"><li>Bank transfer payment option — planned</li><li>Debit card payment option — planned</li><li>Payment confirmation by verified server webhook — required</li></ul><button class="btn btn-primary" id="fundButton">Explore funding options</button>`);$("#fundButton").addEventListener("click",()=>{closeModal();toast("Payment integration will be added in the backend phase.")})}
-$("#categoryTabs").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".category-tab").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
-$("#productGrid").addEventListener("click",e=>{const d=e.target.closest("[data-details]");const b=e.target.closest("[data-buy]");if(d)productModal(d.dataset.details);if(b)productModal(b.dataset.buy)});
-$("#searchInput").addEventListener("input",renderProducts);
-$("#loginButton").addEventListener("click",()=>authModal("login"));
-$("#registerButton").addEventListener("click",()=>authModal("register"));
-$("#walletButton").addEventListener("click",walletModal);
-$("#modalClose").addEventListener("click",closeModal);
-$("#modalBackdrop").addEventListener("click",e=>{if(e.target===$("#modalBackdrop"))closeModal()});
-$("#mobileMenuBtn").addEventListener("click",()=>{openModal(`<h2 id="modalTitle">Explore VIRAL UNLIMITED</h2><p><a class="text-link" href="#marketplace" onclick="document.querySelector('#modalClose').click()">Marketplace →</a></p><p><a class="text-link" href="#how-it-works" onclick="document.querySelector('#modalClose').click()">How it works →</a></p><p><a class="text-link" href="#support" onclick="document.querySelector('#modalClose').click()">Support →</a></p><button class="btn btn-primary" id="mobileLogin">Log in</button>`);$("#mobileLogin").addEventListener("click",()=>authModal("login"))});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus()}});
-$("#year").textContent=new Date().getFullYear();
-renderProducts();
+/* VIRAL UNLIMITED — frontend interactions + Supabase Auth
+   Public publishable key only. Never put a service_role/secret key in this file. */
+(() => {
+  "use strict";
+
+  const SUPABASE_URL = "https://qxptvluhypydwzeiquan.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qFh5MLyH2vjN1QIEFkv3WQ_b6wpgEoK";
+  const supabaseClient = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
+  let currentSession = null;
+
+  const products = [
+    { id: 1, image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=900&q=85", name: "Professional Email Hosting", category: "Email", glyph: "@", tag: "EMAIL", price: "₦4,500", description: "Business email hosting setup for a domain you own.", details: ["Domain ownership required", "Mailbox setup assistance", "Provider terms apply"] },
+    { id: 2, image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85", name: "Email Workspace Setup", category: "Email", glyph: "✉", tag: "SETUP", price: "₦6,000", description: "Configuration support for a professional email workspace.", details: ["Setup and configuration", "For eligible business accounts", "No consumer account transfers"] },
+    { id: 3, image: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=900&q=85", name: "Discord Server Setup", category: "Discord", glyph: "◉", tag: "COMMUNITY", price: "₦5,000", description: "A tailored Discord community setup for your project.", details: ["Channel structure", "Roles and permissions", "Community setup guidance"] },
+    { id: 4, image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85", name: "Discord Community Support", category: "Discord", glyph: "⌘", tag: "SUPPORT", price: "₦3,500", description: "Help organising and improving an existing community.", details: ["Server review", "Role and channel recommendations", "No fake engagement"] },
+    { id: 5, image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85", name: "VPN Setup Assistance", category: "VPN", glyph: "⌑", tag: "PRIVACY", price: "₦3,000", description: "Guidance configuring a legitimate VPN subscription on your device.", details: ["Device configuration guidance", "Use a reputable provider", "No guarantee of anonymity"] },
+    { id: 6, image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85", name: "Proxy Configuration Help", category: "VPN", glyph: "⇄", tag: "NETWORK", price: "₦3,500", description: "Configuration assistance for authorised proxy services.", details: ["Configuration support", "Use only lawful services", "Provider availability may vary"] },
+    { id: 7, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85", name: "SMS Provider Integration", category: "SMS", glyph: "▤", tag: "DEVELOPMENT", price: "₦8,000", description: "Technical setup for a legitimate SMS API in your application.", details: ["API integration assistance", "Provider account required", "Not for bypassing verification or platform safeguards"] },
+    { id: 8, image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=85", name: "Social Media Profile Setup", category: "Social", glyph: "↗", tag: "SOCIAL", price: "₦4,000", description: "Profile optimisation and setup guidance for your brand.", details: ["Profile presentation", "Bio and link setup", "No fake followers or engagement"] }
+  ];
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const productGrid = $("#productGrid");
+  const productCount = $("#productCount");
+  const categoryTabs = $("#categoryTabs");
+  const searchInput = $("#searchInput");
+  const modalBackdrop = $("#modalBackdrop");
+  const modalContent = $("#modalContent");
+  const toast = $("#toast");
+  let activeCategory = "All";
+  let toastTimer;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+  }
+
+  function renderProducts() {
+    if (!productGrid) return;
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    const filtered = products.filter(product => {
+      const categoryMatch = activeCategory === "All" || product.category === activeCategory;
+      const searchMatch = !query || `${product.name} ${product.description} ${product.category}`.toLowerCase().includes(query);
+      return categoryMatch && searchMatch;
+    });
+
+    productGrid.innerHTML = filtered.length ? filtered.map(product => `
+      <article class="product-card">
+        <div class="product-visual">
+          <img src="${product.image}" alt="${escapeHTML(product.name)}" loading="lazy">
+          <span class="product-tag">${product.tag}</span>
+        </div>
+        <div class="product-info">
+          <span class="product-category">${product.category}</span>
+          <h3>${escapeHTML(product.name)}</h3>
+          <p>${escapeHTML(product.description)}</p>
+          <div class="product-meta">
+            <div class="product-price">${product.price}<small>Illustrative price</small></div>
+            <span class="stock">Preview</span>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-soft btn-small" type="button" data-action="details" data-id="${product.id}">Details</button>
+            <button class="btn btn-primary btn-small" type="button" data-action="buy" data-id="${product.id}">Get started</button>
+          </div>
+        </div>
+      </article>
+    `).join("") : `<div class="empty-state">No products match your search. Try another keyword or category.</div>`;
+
+    if (productCount) productCount.textContent = String(filtered.length);
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function openModal(content) {
+    if (!modalBackdrop || !modalContent) return;
+    modalContent.innerHTML = content;
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    if (!modalBackdrop) return;
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function showProduct(product, action) {
+    openModal(`
+      <div class="modal-product-icon">${product.glyph}</div>
+      <div class="eyebrow">${escapeHTML(product.category)}</div>
+      <h2 id="modalTitle">${escapeHTML(product.name)}</h2>
+      <p>${escapeHTML(product.description)}</p>
+      <ul class="detail-list">${product.details.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+      <div class="modal-price">${product.price}</div>
+      <p>This is a catalogue preview. No order or payment will be created.</p>
+      <button class="btn btn-primary" type="button" data-modal-action="preview">${action === "buy" ? "Continue (preview only)" : "Close details"}</button>
+    `);
+  }
+
+  function showAuth(mode) {
+    const isRegister = mode === "register";
+    openModal(`
+      <div class="eyebrow">VIRAL UNLIMITED ACCOUNT</div>
+      <h2 id="modalTitle">${isRegister ? "Create your account" : "Welcome back"}</h2>
+      <p>${isRegister ? "Register with your email address to get started." : "Log in to your VIRAL UNLIMITED account."}</p>
+      <form id="authForm" data-auth-mode="${mode}">
+        ${isRegister ? `<label class="form-field"><span>Full name</span><input type="text" name="name" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></label>` : ""}
+        <label class="form-field"><span>Email address</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="form-field"><span>Password</span><input type="password" name="password" autocomplete="${isRegister ? "new-password" : "current-password"}" placeholder="${isRegister ? "At least 8 characters" : "Enter password"}" minlength="${isRegister ? "8" : "1"}" required></label>
+        <button class="btn btn-primary" type="submit">${isRegister ? "Create account" : "Log in"}</button>
+      </form>
+      <p class="auth-switch">${isRegister ? `Already registered? <button type="button" class="text-link" data-switch-auth="login">Log in</button>` : `New here? <button type="button" class="text-link" data-switch-auth="register">Create an account</button>`}</p>
+    `);
+  }
+
+  async function refreshAuthUI() {
+    if (!supabaseClient) return;
+    const { data } = await supabaseClient.auth.getSession();
+    currentSession = data?.session || null;
+    const loginButton = $("#loginButton");
+    const registerButton = $("#registerButton");
+    if (currentSession) {
+      if (loginButton) loginButton.textContent = currentSession.user.email || "My account";
+      if (registerButton) registerButton.textContent = "Log out";
+    } else {
+      if (loginButton) loginButton.textContent = "Log in";
+      if (registerButton) registerButton.textContent = "Create account";
+    }
+  }
+
+  async function submitAuthForm(form) {
+    if (!supabaseClient) {
+      showToast("The sign-in service could not load. Please refresh and try again.");
+      return;
+    }
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalText = submitButton?.textContent || "Continue";
+    if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Please wait…"; }
+    const values = new FormData(form);
+    const email = String(values.get("email") || "").trim();
+    const password = String(values.get("password") || "");
+    const mode = form.dataset.authMode;
+    let result;
+    if (mode === "register") {
+      const fullName = String(values.get("name") || "").trim();
+      result = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName, name: fullName } }
+      });
+    } else {
+      result = await supabaseClient.auth.signInWithPassword({ email, password });
+    }
+    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalText; }
+    if (result.error) {
+      showToast(result.error.message || "Authentication failed. Please try again.");
+      return;
+    }
+    closeModal();
+    if (mode === "register" && !result.data.session) {
+      showToast("Account created. Check your email for the confirmation link before logging in.");
+    } else {
+      showToast(mode === "register" ? "Your account is ready." : "You are now logged in.");
+    }
+    await refreshAuthUI();
+  }
+
+  categoryTabs?.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    activeCategory = button.dataset.category || "All";
+    categoryTabs.querySelectorAll(".category-tab").forEach(tab => tab.classList.toggle("active", tab === button));
+    renderProducts();
+  });
+
+  searchInput?.addEventListener("input", renderProducts);
+
+  productGrid?.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const product = products.find(item => item.id === Number(button.dataset.id));
+    if (!product) return;
+    showProduct(product, button.dataset.action);
+  });
+
+  $("#loginButton")?.addEventListener("click", () => {
+    if (currentSession) showToast(`Logged in as ${currentSession.user.email || "your account"}. Account dashboard is coming in the next phase.`);
+    else showAuth("login");
+  });
+  $("#registerButton")?.addEventListener("click", async () => {
+    if (currentSession) {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) showToast(error.message);
+      else { currentSession = null; await refreshAuthUI(); showToast("You have logged out."); }
+    } else showAuth("register");
+  });
+  $("#walletButton")?.addEventListener("click", () => showToast("Wallet preview only. Live wallet funding is not enabled."));
+  $("#mobileMenuBtn")?.addEventListener("click", () => showToast("Use the page sections to navigate the preview."));
+
+  $("#modalClose")?.addEventListener("click", closeModal);
+  modalBackdrop?.addEventListener("click", event => {
+    if (event.target === modalBackdrop) closeModal();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+  });
+
+  modalContent?.addEventListener("click", event => {
+    const switchButton = event.target.closest("[data-switch-auth]");
+    if (switchButton) { showAuth(switchButton.dataset.switchAuth); return; }
+    const action = event.target.closest("[data-modal-action]")?.dataset.modalAction;
+    if (!action) return;
+    closeModal();
+    if (action === "preview") showToast("Preview only: ordering and payment are not enabled.");
+  });
+
+  modalContent?.addEventListener("submit", event => {
+    if (event.target.id !== "authForm") return;
+    event.preventDefault();
+    submitAuthForm(event.target).catch(error => showToast(error.message || "Something went wrong. Please try again."));
+  });
+
+  const year = $("#year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  renderProducts();
+  if (supabaseClient) {
+    refreshAuthUI();
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      currentSession = session;
+      refreshAuthUI();
+    });
+  } else {
+    console.error("Supabase client did not load. Check the network connection or CDN availability.");
+  }
+})();
