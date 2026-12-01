@@ -1,35 +1,34 @@
-# VIRAL UNLIMITED — Frontend Preview
+VIRAL UNLIMITED
 
-A responsive, mobile-first storefront concept for the VIRAL UNLIMITED digital-services marketplace.
+A modern, responsive digital marketplace designed to bring digital products and services together in one convenient platform.
 
-## Included
-- Responsive homepage and navigation
-- Product catalogue with category filters and search
-- Product-detail modal
-- Login and registration interface mockups
-- Wallet overview mockup
-- How-it-works and support sections
+Features
+
+- Responsive, mobile-friendly design
+- Product catalogue with category filters
+- Product search and product details
+- Supabase email and password authentication
+- Login and registration
 - Purple brand identity
+- How-it-works and support sections
 
-## Run locally
-Open `index.html` in a modern browser. For a local development server, run:
+Technology
 
-```bash
-python -m http.server 8000
-```
+- HTML
+- CSS
+- JavaScript
+- Supabase
 
-Then visit `http://localhost:8000`.
+Project Status
 
-## Important: preview only
-This package is the frontend starting point. It does **not** include real registration, login, wallet balances, payment processing, order fulfilment, inventory APIs, or secure credential delivery. Those features require a backend, database, server-side validation, verified payment webhooks, access controls and security testing. Do not accept customer payments or store real credentials using this frontend alone.
+The project is under active development.
 
-All catalogue items, availability and prices are illustrative placeholders. Replace them with accurate, authorized products and verified supplier terms before launch. The catalogue is designed around legitimate subscriptions, hosting, setup and other permitted digital services—not unauthorized resale or transfer of consumer accounts.
+Authentication is connected to Supabase. Additional features, including customer dashboards, payment processing, wallet management, inventory management, order fulfilment and supplier integrations, are planned for future development.
 
-## Suggested deployment
-The static frontend can be deployed to GitHub Pages, Netlify or Cloudflare Pages. The backend and database must be deployed separately. Configure a production domain only after the backend, HTTPS, payment verification, privacy notice and support process are ready.
+Important
 
-## Project structure
-- `index.html` — homepage
-- `css/style.css` — responsive design system
-- `js/app.js` — catalogue filtering and frontend interactions
-- `privacy.html` — starter privacy notice
+This project is not yet a fully operational marketplace. Do not use it to process live customer payments until the backend, payment verification, security policies and order fulfilment systems have been completed and tested.
+
+Developer
+
+VIRAL UNLIMITED
